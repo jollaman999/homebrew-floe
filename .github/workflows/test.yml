@@ -1,0 +1,18 @@
+name: test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  formula:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap this checkout
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/jollaman999"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/jollaman999/homebrew-floe"
+      - run: brew install jollaman999/floe/floe
+      - run: brew test jollaman999/floe/floe
+      - run: floe --version
+      - run: brew audit --strict --online jollaman999/floe/floe
