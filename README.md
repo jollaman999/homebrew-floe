@@ -6,4 +6,4 @@
 brew install jollaman999/floe/floe
 ```
 
-The formula installs the prebuilt macOS binary from the Floe releases (Apple silicon and Intel).
+The formula installs the prebuilt binary from the Floe releases: macOS (Apple silicon and Intel) and Linux x86_64.
